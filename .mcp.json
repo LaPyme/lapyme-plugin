@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lapyme": {
+      "type": "http",
+      "url": "https://mcp.lapyme.com.ar/mcp"
+    }
+  }
+}
