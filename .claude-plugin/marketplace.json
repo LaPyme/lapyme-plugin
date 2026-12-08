@@ -1,0 +1,16 @@
+{
+  "name": "lapyme",
+  "owner": {
+    "name": "La Pyme",
+    "email": "hola@lapyme.com.ar",
+    "url": "https://www.lapyme.com.ar"
+  },
+  "description": "Plugin oficial de La Pyme para Claude: el servidor MCP de La Pyme y las skills para trabajar con ventas, facturación ARCA, stock, compras y reportes.",
+  "plugins": [
+    {
+      "name": "lapyme",
+      "source": "./",
+      "description": "Gestioná ventas, facturación electrónica ARCA, compras, stock, tesorería, contabilidad y reportes de tu empresa en La Pyme desde Claude."
+    }
+  ]
+}

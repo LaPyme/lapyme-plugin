@@ -7,7 +7,7 @@ description: Assess and apply supplier cost increases in La Pyme when product sc
 
 Resolve the affected supplier and product scope, assess the commercial impact, and apply only the cost change the user requested.
 
-Read `context://core-rules`, `context://reporting-rules`, and `reporting://catalog` when their money or report semantics affect the assessment.
+Use `get_skill("reporting")` when report keys or semantics affect the assessment.
 
 ## Resolve Scope And Impact
 

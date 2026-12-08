@@ -7,16 +7,16 @@ description: Analyze La Pyme stock pressure and decide whether to buy, transfer,
 
 Treat replenishment and purchase planning as one decision: identify stock pressure, understand demand under availability, and choose whether to buy, transfer, wait, or investigate.
 
-Read `context://inventory-rules`, `context://reporting-rules`, and `reporting://catalog` when the request needs analytical stock or demand evidence.
+Use `get_skill("inventory_rules")` and `get_skill("reporting")` when the request needs analytical stock or demand evidence.
 
 ## Build The Evidence
 
 - Use `run_report` as the primary tool for broad stock planning, sales velocity, coverage, supplier grouping, and product-by-warehouse comparison.
-- Use `list_inventory` for a narrowed current operational lookup or to confirm a specific execution target. Do not request an unbounded product-by-warehouse matrix.
+- Use `list_inventory` for a narrowed current operational lookup or to confirm a specific execution target. For known products, send all their IDs in `ids` or SKUs in `skus` (up to 100 per call) in one call per warehouse. Never call `list_inventory` once per product. Do not request an unbounded product-by-warehouse matrix.
 - Use `list_purchases` only to enrich a shortlist with recent supplier, cost, voucher, or balance context. Purchase history is not the primary demand signal.
 - If the user did not supply a horizon, choose a sensible recent evidence period, commonly 90 days, and state the assumption.
 
-Rank candidates by stock pressure and credible demand, not raw rotation alone. Consider available, reserved, and incoming stock. Pair sales velocity with days in stock and days out of stock because unavailable products can show artificially low sales.
+Rank candidates by stock pressure and credible demand, not raw rotation alone. Consider available, reserved, and incoming stock. `inventoryUnitsSoldPerDay` is units sold divided by the calendar days of the period, not by days in stock. `daysOutOfStock` also counts days before a product's stock history, so a high value can mean missing history or a catalog change, not a confirmed stockout. Do not infer lost demand or divide period sales by `daysInStock` because `daysOutOfStock` is high. Adjust for a stockout only with reliable stock history and matching sales for the same item over the same observed days; otherwise state the limitation and keep the calendar-day rate.
 
 Compare warehouses before recommending a purchase. If the organization has enough available stock in another location, recommend a transfer. Recommend buying only when organization-level available plus incoming stock cannot cover the horizon and the demand signal is credible. Recommend waiting when stock or incoming supply covers the horizon. Recommend investigation when supplier, cost, movement, or availability evidence is contradictory or incomplete.
 

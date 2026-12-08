@@ -11,10 +11,10 @@ Choose the smallest reporting path that answers the user's question, state mater
 
 - Use a `list_*` tool for filtered records and a `get_*` tool for one known record.
 - Use `run_report` for totals, grouped analysis, rankings, trends, comparisons, and operational analytics across sales, purchases, payments, commissions, treasury, or inventory.
-- Use `get_accounting_report` for income statements, trial balances, journal entries, summarized journals, account ledgers, and receivables/payables aging (`accounts_receivable` for "quién me debe", `accounts_payable` for "a quién le debo"). Do not use `run_report` for accounting statements.
-- Use `get_accounting_report` for account ledgers and summarized journals, and the named cost-center tools for references.
+- Use `get_accounting_report` for income statements, balance sheets, cash flow, contact statements, trial balances, journal entries, summarized journals, account ledgers, and receivables/payables aging (`accounts_receivable` for "quién me debe", `accounts_payable` for "a quién le debo"). Do not use `run_report` for accounting statements.
+- Use the named cost-center tools for references.
 
-Read `reporting://catalog` when the correct source, measure, dimension, filter, or measure semantics are not already clear. Read `context://reporting-rules` for period and interpretation rules.
+Use `get_skill("reporting")` for report keys, periods, and interpretation rules.
 
 ## Shape Operational Reports
 
@@ -36,9 +36,22 @@ Read `reporting://catalog` when the correct source, measure, dimension, filter, 
 
 ## Handle Accounting Reports
 
-- Start with `income_statement` for revenue, expense, gross-margin, EBITDA, or net-result questions. Use `account_ledger` when the user asks for the movements behind one account.
-- `account_ledger` needs one account reference: id, code, or name. Use the returned options when a visible name is ambiguous.
+- Start with `income_statement` for revenue, expense, gross-margin, EBITDA, or net-result questions. Use `balance_sheet` for assets, liabilities, and equity at a cutoff, and `cash_flow` for cash movements over a period.
+- Use `account_ledger` for movements behind one or more accounts. For one account, pass its id, code, or name. Use the returned options when a visible name is ambiguous. For several accounts, pass their UUIDs in `accountIds` and follow the cursor.
+- Use `periodMode` with optional `year` for financial statement columns. Monthly and quarterly columns follow the year. Annual includes the two years before the selected year. The current column ends on today's Argentina date.
+- Use `asOfDate` for a point-in-time balance sheet or aging report. Aging `basis` selects due date or document date, and `overdueOnly` restricts the active buckets.
+- For `contact_statement`, specify the contact UUID, customer or supplier side, and date range. Read open items at the cutoff with the movement and balance result.
+- For income by cost center, pass `groupByCostCenterDimension` (1–3) with a single period.
 - Pagination applies to journal entries, summarized journal, and account-ledger rows, not to statement totals.
 - State when the tool's default accounting period was used because defaults differ by report type.
 
 If a report is empty, inspect the period, date basis, filters, resolved references, and pagination before concluding that the business value is zero. Present the answer in the user's requested currency and language while keeping the underlying units explicit.
+
+## Read-Only Month-End Example
+
+“Usá mi cuenta de La Pyme de Finanzas y la empresa Taller del Sur (`taller-del-sur`) para revisar el cierre de octubre de 2026 en ARS. Consultá el balance y los saldos a cobrar y a pagar al 31 de octubre, el flujo de efectivo de octubre y el mayor de Banco y Caja para ese mes. Solo consultá y resumí.”
+
+1. Use the requested connected account and confirm its company slug with `list_organizations`. Pass `organization: "taller-del-sur"` on each company tool call. Ask the user if the account or company is unclear.
+2. Call `get_accounting_report` for `balance_sheet` with `asOfDate: "2026-10-31"`, and for `cash_flow` with `dateFrom: "2026-10-01"` and `dateTo: "2026-10-31"`. Use `reportingCurrency: "ARS"` for both.
+3. Use the same cutoff as `asOfDate` for `accounts_receivable` and `accounts_payable`. Report the aging in the company's functional currency. If an item needs follow-up, use `contact_statement` with a verified contact UUID, the customer or supplier side, and the October date range.
+4. Resolve the two ledger account UUIDs, then send them in `accountIds` with the October dates and `reportingCurrency: "ARS"`. Follow the cursor. Summarize the period and currencies shown and flag differences for review. Use read tools only.

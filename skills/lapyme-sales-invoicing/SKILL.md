@@ -16,7 +16,7 @@ Use La Pyme's sales tools to complete the user's requested commercial or fiscal 
 - Use `save_credit_note` for a standalone credit note that is not a return against one recorded sale.
 - Use `list_voucher_types` with the complete customer, point-of-sale, amount, currency, and exchange-rate context when voucher eligibility is uncertain.
 
-Read `context://core-rules` and `context://fiscal-rules` when their rules affect the request.
+Use `get_skill("fiscal_rules")` for voucher and tax rules and `get_skill("vocabulary")` when a location term is ambiguous.
 
 ## Build A Valid Sale
 
