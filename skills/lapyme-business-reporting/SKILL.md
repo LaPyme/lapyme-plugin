@@ -43,9 +43,14 @@ Use `get_skill("reporting")` for report keys, periods, and interpretation rules.
 - For `contact_statement`, specify the contact UUID, customer or supplier side, and date range. Read open items at the cutoff with the movement and balance result.
 - For income by cost center, pass `groupByCostCenterDimension` (1–3) with a single period.
 - Pagination applies to journal entries, summarized journal, and account-ledger rows, not to statement totals.
-- State when the tool's default accounting period was used because defaults differ by report type.
 
 If a report is empty, inspect the period, date basis, filters, resolved references, and pagination before concluding that the business value is zero. Present the answer in the user's requested currency and language while keeping the underlying units explicit.
+
+## Present the report
+
+- Ask for the period or cutoff date if the request gives neither. Present the returned results in a table in chat by default.
+- If the host can keep pages private until the user shares them, offer a private page with only the returned values. Label it with the company, report period, and generation time in Argentina local time. Tell the user it stays private until they share it. Describe it as a snapshot as of that time.
+- If the host supports scheduled tasks that can edit that private page and the user asks to keep it updated, create a task to rerun the report and refresh the same page. A scheduled run loads no skill. Put the page reference, organization slug, exact tool name and arguments, and the period rule in the task prompt. For a rolling period, store how to compute the dates on each run in Argentina local time. Tell the task to preserve the page's access, refresh the reported period and generation time on success, and report failures without replacing the previous results.
 
 ## Read-Only Month-End Example
 

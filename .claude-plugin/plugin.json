@@ -1,7 +1,7 @@
 {
   "name": "lapyme",
   "displayName": "La Pyme",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Gestioná ventas, facturación electrónica ARCA, compras, stock, tesorería, contabilidad y reportes de tu empresa en La Pyme desde Claude.",
   "author": {
     "name": "La Pyme",
@@ -12,7 +12,7 @@
   "repository": "https://github.com/LaPyme/lapyme-plugin",
   "license": "MIT",
   "keywords": ["erp", "argentina", "arca", "facturacion", "inventario", "contabilidad", "ventas", "pyme"],
-  "icon": "./icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://docs.lapyme.com.ar/configuracion/integracion-claude-mcp",
   "supportUrl": "https://docs.lapyme.com.ar",
   "privacyPolicyUrl": "https://www.lapyme.com.ar/privacidad",

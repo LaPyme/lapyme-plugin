@@ -5,7 +5,7 @@
 ## Qué incluye
 
 - **Servidor MCP de La Pyme** (`https://mcp.lapyme.com.ar/mcp`): las herramientas para leer y registrar ventas, compras, clientes, proveedores, productos, stock, cobranzas, pagos, asientos y reportes de tu organización.
-- **Cinco skills** que le indican a Claude cómo usar esas herramientas sin adivinar datos:
+- **Seis skills** que le indican a Claude cómo usar esas herramientas sin adivinar datos.
 
 | Skill | Para qué sirve |
 | --- | --- |
@@ -14,6 +14,7 @@
 | `lapyme-inventory-planning` | Analizar la presión de stock y decidir si comprar, transferir entre depósitos o esperar. |
 | `lapyme-supplier-cost-updates` | Evaluar y aplicar aumentos de costo de un proveedor sobre los productos afectados. |
 | `lapyme-onboarding` | Configurar o migrar una empresa a La Pyme, desde los depósitos y medios de pago hasta el catálogo y el stock inicial. |
+| `lapyme-statement-reconciliation` | Revisar e importar extractos, confirmar las resoluciones y consultar el cierre. |
 
 ## Cómo empezar
 
@@ -56,7 +57,7 @@ Necesitás una cuenta de La Pyme. La guía completa está en [docs.lapyme.com.ar
 
 ## English
 
-La Pyme is business management software for Argentine small businesses. This plugin connects Claude to the La Pyme MCP server at `https://mcp.lapyme.com.ar/mcp` and adds five skills: sales and electronic invoicing (ARCA), business and accounting reports, inventory planning, supplier cost updates, and company onboarding.
+La Pyme is business management software for Argentine small businesses. This plugin connects Claude to the La Pyme MCP server at `https://mcp.lapyme.com.ar/mcp` and adds skills for sales and electronic invoicing (ARCA), business and accounting reports, inventory planning, supplier cost updates, company onboarding, and statement reconciliation.
 
 In Claude Code, run `/plugin marketplace add LaPyme/lapyme-plugin`, then `/plugin install lapyme@lapyme`. If La Pyme is already connected as a Claude connector (Customize > Connectors) or with `claude mcp add`, the plugin's `.mcp.json` adds a second connection and Claude sees every tool twice. Keep only one.
 
