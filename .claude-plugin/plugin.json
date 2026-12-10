@@ -1,7 +1,7 @@
 {
   "name": "lapyme",
   "displayName": "La Pyme",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "description": "Gestioná ventas, facturación electrónica ARCA, compras, stock, tesorería, contabilidad y reportes de tu empresa en La Pyme desde Claude.",
   "author": {
     "name": "La Pyme",
