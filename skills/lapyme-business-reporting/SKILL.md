@@ -26,6 +26,16 @@ Use `get_skill("reporting")` for report keys, periods, and interpretation rules.
 - For "clientes que dejaron de comprar" or "clientes inactivos", run a `sales` report over the last 12 months grouped by `customer`, filtered with `customerRecency` in `61-90`, `91-180`, and `181+`, and ranked by `total`. `customerRecency` is how long ago the customer's last purchase was, counted from today; it also works as a dimension for the whole distribution.
 - For "nuevos vs recurrentes", group `sales` by `customerType`. It classifies each sale by whether it was the customer's first purchase, using their whole history. Sales to the default Consumidor Final are `unidentified` in both dimensions; say so when they are a large share.
 
+## Report Sales Of Several Companies
+
+An account can have several companies (CUITs) that share one catalog. Sales between them are not sales to the market.
+
+- For a sales question about all or several companies ("¿cuánto vendimos entre todas las empresas?"), call `run_report` once with `organizations` set to their slugs from `list_organizations`, instead of `organization`. Group by `company` for one row per company.
+- Never add or subtract `run_report` results of several companies. The one call already excludes the sales between them, and some measures cannot be added.
+- In the answer, name the companies in `report.account.companies` and the ones in `report.account.missingCompanies`, and state the excluded amount in `report.account.internalSales.totals`.
+- A measure in `report.account.unavailableMeasures` is null. Give its reason instead of a number.
+- Only sales reports accept `organizations`. If the tool refuses a company, tell the user to authorize it in the connection, or run the report without it and say so.
+
 ## Apply Date And Money Semantics
 
 - Interpret periods in Argentina local time (`UTC-3`) and use `YYYY-MM-DD` dates.
