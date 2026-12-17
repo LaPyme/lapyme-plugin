@@ -53,6 +53,7 @@ An account can have several companies (CUITs) that share one catalog. Sales betw
 - For `contact_statement`, specify the contact UUID, customer or supplier side, and date range. Read open items at the cutoff with the movement and balance result.
 - For income by cost center, pass `groupByCostCenterDimension` (1–3) with a single period.
 - Pagination applies to journal entries, summarized journal, and account-ledger rows, not to statement totals.
+- `income_statement` lists each account once in `rows`, with its `section`. Accounts with no activity in the period are left out unless `includeZeroBalances` is true; the totals do not change.
 
 If a report is empty, inspect the period, date basis, filters, resolved references, and pagination before concluding that the business value is zero. Present the answer in the user's requested currency and language while keeping the underlying units explicit.
 
