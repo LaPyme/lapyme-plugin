@@ -11,7 +11,8 @@ Use La Pyme's sales tools to complete the user's requested commercial or fiscal 
 
 - Use `list_sales` to find a sale and `get_sale` to inspect one sale and return its in-product document review route.
 - Use `save_sale` without `id` to create a sale. With `id`, it only updates supported metadata and tags; it does not replace items, totals, or payments.
-- Use `invoice_sale` only when the user has explicitly requested fiscal issuance for an existing sale.
+- By default, `save_sale` with any fiscal voucher (for example Invoice A, B, C, M, E, or FCE) also requests the CAE from ARCA when it creates the sale; `projected_effects.fiscal.will_issue_invoice` is then `true`. Non-fiscal vouchers (X and Comprobante del Exterior) are never sent to ARCA. A `pending` `sale.invoice_status` does not tell an attempt in progress from a rejection: read the sale with `get_sale` and the fiscal field group before you report the outcome.
+- Use `invoice_sale` only when the user explicitly asks to issue the fiscal invoice of an existing sale and its `fiscal.allowed_actions` includes `invoice`, for example after ARCA rejected a fixable request.
 - Use `create_sale_return` for a return linked to an existing sale. Read the sale with `get_sale` first because each returned line needs its `saleItemId`.
 - Use `save_credit_note` for a standalone credit note that is not a return against one recorded sale.
 - Use `list_voucher_types` with the complete customer, point-of-sale, amount, currency, and exchange-rate context when voucher eligibility is uncertain.
@@ -34,6 +35,8 @@ If a customer is not found, search with plausible name or email variants before 
 ## Protect Fiscal And Retry Safety
 
 An exact request to create, invoice, return, or credit is sufficient authorization for that operation. Do not convert a request to inspect, calculate, or draft into a write.
+
+The voucher type decides fiscal issuance. Choose a fiscal voucher only when the user named it or asked to invoice. When the user asks only to record a sale and does not name the voucher, ask which voucher to use before you call `save_sale`. A fiscal invoice can be undone only with a credit note.
 
 Invoke a write once. If the result is uncertain, or a follow-up effect such as tag application fails after the sale was created, inspect the sale and continue from the returned recovery instruction. Do not resend the full creation or fiscal-issuance call. Report the created sale, issued voucher, partial failure, or unresolved input precisely.
 
