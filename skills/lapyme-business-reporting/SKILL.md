@@ -38,7 +38,7 @@ An account can have several companies (CUITs) that share one catalog. Sales betw
 
 ## Apply Date And Money Semantics
 
-- Interpret periods in Argentina local time (`UTC-3`) and use `YYYY-MM-DD` dates.
+- Interpret periods as calendar days in the company's time zone (Argentina time for Argentina companies) and use `YYYY-MM-DD` dates.
 - Money measures use cents unless the field explicitly says otherwise. Computed metrics can contain fractional cents.
 - For sales, the default commercial date basis attributes linked credit notes to the original sale date. Use the fiscal date basis for AFIP books, fiscal exports, or voucher-issue-date totals.
 - Read the catalog before interpreting percentages, balances, rates, or inventory snapshot measures.
@@ -60,8 +60,8 @@ If a report is empty, inspect the period, date basis, filters, resolved referenc
 ## Present the report
 
 - Ask for the period or cutoff date if the request gives neither. Present the returned results in a table in chat by default.
-- If the host can keep pages private until the user shares them, offer a private page with only the returned values. Label it with the company, report period, and generation time in Argentina local time. Tell the user it stays private until they share it. Describe it as a snapshot as of that time.
-- If the host supports scheduled tasks that can edit that private page and the user asks to keep it updated, create a task to rerun the report and refresh the same page. A scheduled run loads no skill. Put the page reference, organization slug, exact tool name and arguments, and the period rule in the task prompt. For a rolling period, store how to compute the dates on each run in Argentina local time. Tell the task to preserve the page's access, refresh the reported period and generation time on success, and report failures without replacing the previous results.
+- If the host can keep pages private until the user shares them, offer a private page with only the returned values. Label it with the company, report period, and generation time in the company's time zone. Tell the user it stays private until they share it. Describe it as a snapshot as of that time.
+- If the host supports scheduled tasks that can edit that private page and the user asks to keep it updated, create a task to rerun the report and refresh the same page. A scheduled run loads no skill. Put the page reference, organization slug, exact tool name and arguments, and the period rule in the task prompt. For a rolling period, store how to compute the dates on each run in the company's time zone. Tell the task to preserve the page's access, refresh the reported period and generation time on success, and report failures without replacing the previous results.
 
 ## Read-Only Month-End Example
 
